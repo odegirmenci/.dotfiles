@@ -31,3 +31,5 @@ alias reload='source ~/.zshrc'
 #
 
 alias gl='git log --oneline --graph --decorate'
+alias ssh-unlock='ssh-add ~/.ssh/id_ed25519'
+alias ssh-lock='ssh-add -D'
