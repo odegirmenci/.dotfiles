@@ -14,6 +14,9 @@ vim.o.signcolumn = "yes"
 vim.g.have_nerd_font = true
 vim.o.mouse = "a"
 
+-- Make fzf.vim's :FZF file picker omit Rust build artifacts.
+vim.env.FZF_DEFAULT_COMMAND = "rg --files --hidden -g '!target/**' -g '!.git/**'"
+
 vim.o.inccommand = "split"
 vim.o.cursorline = true
 vim.o.scrolloff = 10
