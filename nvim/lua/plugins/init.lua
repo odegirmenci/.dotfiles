@@ -1,4 +1,5 @@
 require("plugins.theme")
 require("plugins.treesitter")
 require("plugins.completion")
+require("plugins.autopairs")
 require("plugins.lsp")
