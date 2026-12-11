@@ -52,7 +52,20 @@ vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("user-lsp-keymaps", { clear = true }),
   callback = function(event)
     local opts = { buffer = event.buf, silent = true }
-    vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+    vim.keymap.set("n", "gd", function()
+      vim.lsp.buf.definition({
+        on_list = function(options)
+          local item = options.items and options.items[1]
+          if not item then
+            return
+          end
+
+          vim.cmd("tabnew")
+          vim.cmd("edit " .. vim.fn.fnameescape(item.filename))
+          vim.api.nvim_win_set_cursor(0, { item.lnum, item.col - 1 })
+        end,
+      })
+    end, opts)
     vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
     vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
     vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
