@@ -10,8 +10,28 @@ vim.pack.add({
 
 local cmp = require("cmp")
 local luasnip = require("luasnip")
+local limit = 10
+
+vim.opt.pumheight = limit
+vim.opt.pumborder = "rounded"
 
 cmp.setup({
+  performance = {
+    max_view_entries = limit,
+  },
+  window = {
+    completion = cmp.config.window.bordered({
+      border = "rounded",
+      max_height = limit,
+      winhighlight = "Normal:Pmenu,FloatBorder:FloatBorder,CursorLine:PmenuSel,Search:None",
+    }),
+    documentation = {
+      border = "rounded",
+      winhighlight = "Normal:NormalFloat,FloatBorder:FloatBorder",
+      max_width = 80,
+      max_height = 8,
+    },
+  },
   snippet = {
     expand = function(args)
       luasnip.lsp_expand(args.body)
@@ -48,3 +68,5 @@ cmp.setup({
     { name = "buffer" },
   }),
 })
+
+require("config.cmp_layout")(cmp)

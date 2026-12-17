@@ -1,6 +1,10 @@
 vim.pack.add({
+  "https://github.com/mason-org/mason.nvim",
   "https://github.com/neovim/nvim-lspconfig",
 })
+
+-- Prefer system tools such as rustup's rust-analyzer when available.
+require("mason").setup({ PATH = "append" })
 
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
@@ -31,7 +35,7 @@ vim.lsp.config("rust_analyzer", {
         command = "clippy",
       },
       cargo = {
-        allFeatures = true,
+        features = "all",
       },
       procMacro = {
         enable = true,
@@ -51,7 +55,7 @@ vim.diagnostic.config({
 vim.api.nvim_create_autocmd("LspAttach", {
   group = vim.api.nvim_create_augroup("user-lsp-keymaps", { clear = true }),
   callback = function(event)
-    local opts = { buffer = event.buf, silent = true }
+    local opts = { buf = event.buf, silent = true }
     vim.keymap.set("n", "gd", function()
       vim.lsp.buf.definition({
         on_list = function(options)
@@ -72,8 +76,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
     vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
     vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
-    vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
-    vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
     vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, opts)
     vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, opts)
 
@@ -97,8 +99,6 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   end,
 })
 
--- Neovim 0.12 uses the built-in LSP client. Install the rust-analyzer
--- executable separately (for example: rustup component add rust-analyzer).
 vim.lsp.enable({
   "intelephense",
   "rust_analyzer",
